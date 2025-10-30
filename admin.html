@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音楽プレーヤー管理画面</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="layout">
+        <main class="player" aria-live="polite">
+            <h1>🎵 音楽プレーヤー（管理）</h1>
+            <p class="description">
+                現在公開中のプレイリストを確認できます。タイトルをクリックするとブラウザ内で再生されます。
+            </p>
+            <p id="status-message" class="status">曲リストを読み込んでいます…</p>
+            <p class="now-playing">再生中: <span id="current-track">（未再生）</span></p>
+            <div id="playlist" class="playlist" role="list"></div>
+            <audio id="audio-player" controls preload="metadata">
+                お使いのブラウザは audio タグに対応していません。
+            </audio>
+        </main>
+
+        <section class="manager" id="track-manager" aria-live="polite">
+            <h2>🛠 曲の追加・削除</h2>
+            <p class="description manager-description">
+                ローカルで Node.js サーバー（<code>node server.js</code>）を起動すると、MP3 ファイルをアップロードしてプレイリストを更新できます。
+            </p>
+            <form id="upload-form" class="upload-form">
+                <input type="file" id="file-input" class="file-input" accept=".mp3,audio/mpeg" aria-describedby="upload-helper" />
+                <label for="file-input" class="file-input-label">📁 MP3ファイルを選択</label>
+                <div id="selected-file-name" class="file-name" hidden>ファイルが選択されていません</div>
+                <button type="submit" id="upload-button" class="upload-button" disabled>アップロード</button>
+            </form>
+            <p id="upload-message" class="message info" role="status">
+                ローカルサーバーが起動していると楽曲を追加できます。
+            </p>
+            <p id="upload-helper" class="helper-text">
+                静的ホスティング（GitHub Pages 等）ではアップロード機能は利用できません。ローカルで更新後、Git リポジトリにコミットして公開ページへ反映してください。
+            </p>
+            <p class="helper-text">
+                公開ページへ戻る場合は <a href="index.html">index.html</a> を参照してください。
+            </p>
+        </section>
+    </div>
+
+    <template id="track-template">
+        <button class="track-button" type="button" role="listitem"></button>
+    </template>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

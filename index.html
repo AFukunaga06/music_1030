@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音楽プレーヤー</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="layout">
+        <main class="player" aria-live="polite">
+            <h1>🎵 音楽プレーヤー</h1>
+            <p class="description">
+                GitHub Pages 上に保存された 12 曲の MP3 をそのまま再生できます。<br>
+                一覧からタイトルをクリックするとブラウザ内で再生が始まります。
+            </p>
+            <p id="status-message" class="status">曲リストを読み込んでいます…</p>
+            <p class="now-playing">再生中: <span id="current-track">（未再生）</span></p>
+            <div id="playlist" class="playlist" role="list"></div>
+            <audio id="audio-player" controls preload="metadata">
+                お使いのブラウザは audio タグに対応していません。
+            </audio>
+        </main>
+
+        <section class="manager info-panel" aria-live="polite">
+            <h2>ℹ️ このページについて</h2>
+            <p class="description manager-description">
+                ここは公開向けの再生ページです。プレイリストは `audio/` ディレクトリの MP3 を自動的に読み込みます。
+            </p>
+            <p class="helper-text">
+                曲の追加・削除などの管理作業を行う場合は、<a href="admin.html">管理画面</a>を開いてください。
+            </p>
+        </section>
+    </div>
+
+    <template id="track-template">
+        <button class="track-button" type="button" role="listitem"></button>
+    </template>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
